@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prototype App</title>
+<style>
+:root{
+  --dark-pink:#C2185B;
+  --light-pink:#F8BBD0;
+  --violet:#7E57C2;
+  --dark-yellow:#FBC02D;
+  --yellow-orange:#FDD107;
+  --blue:#4F9DFF;
+  --black:#000;
+}
+
+*{box-sizing:border-box;font-family:Arial,sans-serif;margin:0;padding:0}
+
+body{
+  background:#ddd;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+/* PHONE */
+.phone{
+  width:280px;
+  height:550px;
+  background:#fff;
+  border:4px solid #000;
+  border-radius:30px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+
+/* STATUS BAR */
+.status{
+  height:28px;
+  padding:4px 10px;
+  font-size:12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+/* TOP SYMBOLS */
+.top-icons{
+  display:flex;
+  justify-content:flex-end;
+  gap:12px;
+  padding:6px 12px;
+}
+
+.top-item{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  font-size:14px;
+  font-weight:bold;
+}
+
+.plus-box{
+  width:22px;
+  height:22px;
+  background:var(--light-pink);
+  border:2px solid #000;
+  border-radius:4px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-weight:bold;
+}
+
+.energy{
+  font-size:18px;
+  color:var(--dark-yellow);
+}
+
+.profile-icon{
+  width:24px;
+  height:24px;
+  background:#B3E5FC;
+  border:2px solid #000;
+  border-radius:50%;
+}
+
+/* HEADER */
+.header{
+  text-align:center;
+  font-weight:bold;
+  padding:8px 0;
+  border-bottom:1px solid #000;
+}
+
+/* CONTENT */
+.content{
+  flex:1;
+  padding:10px;
+  overflow-y:auto;
+}
+
+.page{display:none}
+.page.active{display:block}
+
+/* ---------- LOGIN ---------- */
+.login{
+  text-align:center;
+  margin-top:100px;
+}
+
+.login h2{
+  color:var(--violet);
+  margin-bottom:20px;
+}
+h2
+{
+    color:var(--violet);
+    margin-bottom:10px;
+}
+
+.login input{
+  width:80%;
+  padding:10px;
+  margin:10px 0;
+  border-radius:20px;
+  border:2px solid #000;
+  background:var(--light-pink);
+}
+
+.login button{
+  padding:10px 30px;
+  border-radius:20px;
+  border:none;
+  background:var(--dark-pink);
+  color:#fff;
+  font-weight:bold;
+  margin-top:10px;
+}
+
+/* ---------- PRACTICE ---------- */
+.practice-wrap{text-align:center}
+
+.cards{
+  position:relative;
+  width:200px;
+  height:180px;
+  margin:40px auto 20px;
+}
+
+.ai-card{
+  width:120px;
+  height:140px;
+  border-radius:16px;
+  position:absolute;
+  border:2px solid #000;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.bela{
+  background:#B3E5FC;
+  transform:rotate(-12deg);
+  left:20px;
+  top:20px;
+}
+
+.max{
+  background:var(--yellow-orange);
+  transform:rotate(10deg);
+  right:20px;
+  top:40px;
+}
+
+.ai-face{
+  width:50px;
+  height:50px;
+  background:var(--light-pink);
+  border-radius:50%;
+  margin:20px 0 10px;
+}
+
+.practice-btn{
+  background:var(--blue);
+  padding:10px 22px;
+  border-radius:20px;
+  font-weight:bold;
+  margin-top:10px;
+  cursor:pointer;
+}
+
+.dismiss{
+  margin-top:10px;
+  cursor:pointer;
+}
+
+/* ---------- CHAT ---------- */
+.search{
+  width:100%;
+  padding:8px;
+  border-radius:20px;
+  border:2px solid #000;
+  background:var(--light-pink);
+  margin-bottom:10px;
+}
+
+.row{display:flex;gap:8px;margin:8px 0}
+
+.square{
+  width:42px;
+  height:42px;
+  border-radius:6px;
+  background:var(--blue);
+}
+
+.square.yellow{background:var(--dark-yellow)}
+
+.label{
+  display:inline-block;
+  padding:4px 10px;
+  border-radius:14px;
+  font-weight:bold;
+  margin-top:10px;
+}
+
+.mentor{background:var(--violet);color:#fff}
+.newbie{background:var(--dark-pink);color:#fff}
+
+/* ---------- PROFILE ---------- */
+.profile-box{
+  width:140px;
+  height:140px;
+  border:2px solid #000;
+  margin:10px auto;
+  background:var(--light-pink);
+}
+
+.rating div{
+  display:flex;
+  justify-content:space-between;
+  margin:6px 0;
+  font-weight:bold;
+}
+
+.msg-btn{
+  background:var(--yellow-orange);
+  padding:10px;
+  border-radius:14px;
+  text-align:center;
+  font-weight:bold;
+  margin-top:10px;
+  cursor:pointer;
+}
+
+/* ---------- EVENT ---------- */
+.event-wrap{
+  display:flex;
+  justify-content:space-between;
+  margin-top:10px;
+}
+
+.stack{
+  position:relative;
+  width:140px;
+  height:140px;
+}
+
+.card{
+  width:90px;
+  height:160px;
+  border-radius:14px;
+  position:absolute;
+  border:2px solid #000;
+}
+
+.back{background:var(--dark-yellow);top:12px;left:12px}
+.mid{background:var(--violet);top:6px;left:6px}
+.front{background:var(--yellow-orange)}
+
+.event-btns{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.event-btn{
+  padding:10px;
+  border-radius:20px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.ev1{background:var(--yellow-orange)}
+.ev2{background:var(--blue)}
+.ev3{background:var(--light-pink)}
+
+.coffee{
+  margin-top:20px;
+  background:var(--violet);
+  color:#fff;
+  padding:10px;
+  border-radius:20px;
+  text-align:center;
+  cursor:pointer;
+}
+
+/* NAV */
+.nav{
+  height:44px;
+  border-top:2px solid #000;
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+}
+
+.nav button{
+  background:none;
+  border:none;
+  font-size:18px;
+  cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="phone">
+
+  <div class="status">
+    <span>12:38</span>
+    <span>📶 🔋</span>
+  </div>
+
+  <div class="top-icons">
+    <div class="top-item">3 <div class="plus-box">+</div></div>
+    <div class="top-item">5 <div class="energy">⚡</div></div>
+    <div class="profile-icon"></div>
+  </div>
+
+  <div class="header">PROTOTYPE</div>
+
+  <div class="content">
+
+    <!-- LOGIN -->
+     
+    <div class="page active" id="login">
+      <div class="login">
+        <h2>LOGIN</h2>
+        <input placeholder="Username">
+        <input type="password" placeholder="Password"><br>
+        <button onclick="go('practice')">LOGIN</button>
+      </div>
+    </div>
+
+    <!-- PRACTICE -->
+    <div class="page" id="practice">
+      <div class="practice-wrap">
+        <div class="cards">
+          <div class="ai-card bela"><div class="ai-face"></div>BELA.AI</div>
+          <div class="ai-card max"><div class="ai-face"></div>MAX</div>
+        </div>
+        <div class="practice-btn">PRACTICE NOW</div>
+        <div class="dismiss">DISMISS</div>
+      </div>
+    </div>
+
+    <!-- CHAT -->
+    <div class="page" id="chat">
+        <center><h2>CHAT</h2></center>
+      <input class="search" placeholder="Search">
+      <div class="row">
+        <div class="square"></div><div class="square"></div>
+        <div class="square"></div><div class="square"></div>
+        <div class="square"></div>
+      </div>
+
+      <div class="label mentor">MENTOR ⚡</div>
+      <div class="row">
+        <div class="square yellow"></div>
+        <div class="square yellow"></div>
+      </div>
+
+      <div class="label newbie">NEWBIE 😊💖</div>
+      <div class="row">
+        <div class="square yellow"></div>
+        <div class="square yellow"></div>
+        <div class="square yellow"></div>
+      </div>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="page" id="profile">
+      <div class="profile-box"></div>
+      <center><h2>ANONYMOUS MESSAGE</h2></center>
+      <div class="rating">
+        <div><span>Respect ❤️</span><span>70%</span></div>
+        <div><span>Listener ❤️</span><span>65%</span></div>
+        <div><span>Lovely ❤️</span><span>40%</span></div>
+        <div><span>Dislike 💔</span><span>20%</span></div>
+      </div>
+      <div class="msg-btn">USER MESSAGE</div>
+    </div>
+
+    <!-- EVENT -->
+    <div class="page" id="event">
+        <center><h2>EVENT & COMMUNITY</h2></center>
+      <div class="event-wrap">
+        <div class="stack">
+          <div class="card back"></div>
+          <div class="card mid"></div>
+          <div class="card front"></div>
+        </div>
+        <div class="event-btns">
+          <div class="event-btn ev1">NEW EVENT ⚡</div>
+          <div class="event-btn ev2">LOCAL MEETUPS ⚡</div>
+          <div class="event-btn ev3">HOBBY GROUPS ⚡</div>
+        </div>
+      </div>
+      <div class="coffee">☕ TRY COFFEE</div>
+    </div>
+
+  </div>
+
+  <div class="nav">
+    <button onclick="go('practice')">≡</button>
+    <button onclick="go('chat')">○</button>
+    <button onclick="go('profile')">&lt;</button>
+    <button onclick="go('event')">⚡</button>
+  </div>
+
+</div>
+
+<script>
+function go(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+</script>
+
+</body>
+</html>
